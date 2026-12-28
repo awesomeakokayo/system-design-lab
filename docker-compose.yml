@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: system-design-lab-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sdl
+      POSTGRES_PASSWORD: sdl
+      POSTGRES_DB: system_design_lab
+    ports:
+      - "127.0.0.2:55432:5432"
+    volumes:
+      - sdl_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sdl -d system_design_lab"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  sdl_pgdata:
